@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Birthday Tamana Bhabhi! 🐍🎂</title>
+
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & ROOT TOKENS
+           ========================================================================== */
+        :root {
+            /* VS Code UI Palette */
+            --bg-dark: #090a0f;
+            --bg-vscode: #1e1e1e;
+            --bg-vscode-side: #252526;
+            --bg-vscode-active: #1e1e1e;
+            --bg-vscode-inactive: #2d2d2d;
+            --bg-vscode-status: #4f2c91;
+            --text-main: #e2e8f0;
+            --text-muted: #64748b;
+
+            /* VS Code Syntax Highlighting */
+            --vs-kw: #c678dd;
+            --vs-str: #98c379;
+            --vs-num: #d19a66;
+            --vs-fn: #61afef;
+            --vs-com: #5c6370;
+            --vs-var: #e06c75;
+
+            /* Luxury Celebration Palette (Gold, Rose, Cream, Dark Purple) */
+            --night: #0a0512;
+            --night2: #160a26;
+            --night3: #1f0f33;
+            --gold: #ffd27a;
+            --gold-deep: #caa24a;
+            --gold-soft: #ffe9c2;
+            --rose: #ff5da2;
+            --rose-deep: #c81d6b;
+            --cream: #fbeedd;
+
+            /* Luxury Glassmorphism */
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-strong: rgba(255, 255, 255, 0.08);
+
+            /* Typography families */
+            --f-display: 'Playfair Display', Georgia, serif;
+            --f-body: 'Poppins', system-ui, sans-serif;
+            --f-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--f-body);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Screen Shake effect on milestones */
+        .shake-container.shake {
+            animation: cameraShake 0.5s ease;
+        }
+
+        @keyframes cameraShake {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            20% {
+                transform: translate(-6px, 4px) rotate(-0.3deg);
+            }
+
+            40% {
+                transform: translate(5px, -5px) rotate(0.2deg);
+            }
+
+            60% {
+                transform: translate(-4px, 3px);
+            }
+
+            80% {
+                transform: translate(3px, -2px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        /* Ambient grid overlay - static, no repaint */
+        .grid-overlay {
+            display: none;
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        /* Scenes general configuration */
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Mute overlay button (top right absolute) */
+        #muteBtn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+            background: rgba(30, 20, 50, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--f-body);
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        #muteBtn:hover {
+            background: var(--glass-strong);
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ==========================================================================
+           2. SCENE 1: BOOT SCREEN STYLES
+           ========================================================================== */
+        #scene-boot {
+            background-color: var(--bg-dark);
+            z-index: 10;
+        }
+
+        .boot-logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 24px;
+            animation: bootPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes bootPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 210, 122, 0.3));
+            }
+
+            50% {
+                transform: scale(1.06);
+                filter: drop-shadow(0 0 20px rgba(255, 210, 122, 0.55));
+            }
+        }
+
+        .boot-btn {
+            padding: 18px 36px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #1a0d10;
+            background: linear-gradient(135deg, var(--rose), var(--gold-deep));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 93, 162, 0.4);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+        }
+
+        .boot-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 93, 162, 0.6);
+            filter: brightness(1.08);
+        }
+
+        .boot-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: #1a0d10;
+        }
+
+        .boot-loader-box {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(12, 8, 22, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .boot-terminal-log {
+            font-family: var(--f-mono);
+            font-size: 0.85rem;
+            color: #8fe3b0;
+            height: 120px;
+            overflow-y: hidden;
+            line-height: 1.6;
+        }
+
+        .boot-terminal-line {
+            opacity: 0;
+            transform: translateY(5px);
+            animation: consoleLineFade 0.25s forwards ease-out;
+            margin-bottom: 6px;
+        }
+
+        .boot-terminal-line .dot {
+            color: #5a5470;
+        }
+
+        @keyframes consoleLineFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose), var(--gold));
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .boot-percentage {
+            font-family: var(--f-mono);
+            align-self: flex-end;
+            font-size: 0.85rem;
+            color: #7a7290;
+        }
+
+        /* Ambient boot background particles */
+        .boot-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 210, 122, 0.4);
+            pointer-events: none;
+            animation: bootFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes bootFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(15px);
+                opacity: 0.6;
+            }
+        }
+
+        /* ==========================================================================
+           3. SCENE 2 & 3: VS CODE INTERFACE
+           ========================================================================== */
+        #scene-vscode {
+            background-color: var(--bg-dark);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vscode-window {
+            width: 100%;
+            max-width: 1100px;
+            height: 85vh;
+            background: var(--bg-vscode);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* VS Code Titlebar */
+        .vscode-header {
+            height: 34px;
+            background: var(--bg-vscode-side);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .vscode-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .vscode-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red {
+            background: #ff5f56;
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+
+        .dot-green {
+            background: #27c93f;
+        }
+
+        .vscode-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 500;
+            color: #cfcfcf;
+        }
+
+        /* VS Code Menu Bar */
+        .vscode-menubar {
+            height: 24px;
+            background: var(--bg-vscode-side);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 16px;
+            font-size: 0.75rem;
+            color: #8a8a8a;
+            user-select: none;
+        }
+
+        .vscode-menubar span {
+            cursor: pointer;
+        }
+
+        .vscode-menubar span:hover {
+            color: var(--text-main);
+        }
+
+        /* VS Code Body Layout */
+        .vscode-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Activity Bar */
+        .vscode-activity-bar {
+            width: 48px;
+            background: #181818;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            gap: 22px;
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+            flex-shrink: 0;
+        }
+
+        .activity-icon {
+            width: 22px;
+            height: 22px;
+            fill: #858585;
+            cursor: pointer;
+            transition: fill 0.2s ease;
+            position: relative;
+        }
+
+        .activity-icon.active,
+        .activity-icon:hover {
+            fill: #e2e8f0;
+        }
+
+        .activity-icon.active::before {
+            content: '';
+            position: absolute;
+            left: -13px;
+            top: 2px;
+            bottom: 2px;
+            width: 2px;
+            background: #fff;
+        }
+
+        /* Explorer Sidebar */
+        .vscode-sidebar {
+            width: 220px;
+            background: var(--bg-vscode-side);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            font-size: 0.75rem;
+            color: #bbbbbb;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-title {
+            padding: 10px 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.7rem;
+            color: #858585;
+        }
+
+        .explorer-tree {
+            padding: 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tree-item {
+            padding: 6px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .tree-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tree-item.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .folder-arrow {
+            width: 10px;
+            height: 10px;
+            fill: currentColor;
+            transform: rotate(90deg);
+        }
+
+        .icon-python {
+            color: #ffd43b;
+        }
+
+        .icon-md {
+            color: #519aba;
+        }
+
+        /* Editor Area */
+        .vscode-workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg-vscode);
+            min-width: 0;
+        }
+
+        /* Editor Tabs */
+        .vscode-tabs {
+            height: 35px;
+            background: var(--bg-vscode-side);
+            display: flex;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+        }
+
+        .vscode-tab {
+            height: 35px;
+            padding: 0 16px;
+            background: var(--bg-vscode-inactive);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #858585;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .vscode-tab.active {
+            background: var(--bg-vscode-active);
+            color: #fff;
+        }
+
+        .vscode-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 1px;
+            background: #007acc;
+        }
+
+        .run-btn-container {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            padding-right: 15px;
+            height: 100%;
+        }
+
+        .run-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .run-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #3fb950;
+            filter: drop-shadow(0 0 2px rgba(46, 160, 67, 0.4));
+        }
+
+        .run-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .run-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .run-btn.pulse-glow {
+            animation: runPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes runPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 4px rgba(46, 160, 67, 0.5));
+            }
+
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 12px rgba(46, 160, 67, 0.85));
+            }
+        }
+
+        /* Code Editor Content Wrapper */
+        .editor-content-wrapper {
+            flex: 1;
+            display: flex;
+            overflow: auto;
+            position: relative;
+        }
+
+        .line-numbers {
+            width: 48px;
+            text-align: right;
+            padding: 10px 14px 120px 0;
+            font-family: var(--f-mono);
+            font-size: 0.85rem;
+            color: #5a5a5a;
+            line-height: 1.6;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-vscode);
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .code-input-area {
+            flex: 1;
+            padding: 10px 16px 120px;
+            font-family: var(--f-mono);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            white-space: pre;
+            color: #abb2bf;
+            outline: none;
+        }
+
+        /* Syntax Highlighting Colors */
+        .tok-kw {
+            color: var(--vs-kw);
+            font-weight: 600;
+        }
+
+        .tok-str {
+            color: var(--vs-str);
+        }
+
+        .tok-num {
+            color: var(--vs-num);
+        }
+
+        .tok-fn {
+            color: var(--vs-fn);
+        }
+
+        .tok-com {
+            color: var(--vs-com);
+            font-style: italic;
+        }
+
+        .tok-var {
+            color: var(--vs-var);
+        }
+
+        .tok-plain {
+            color: var(--text-main);
+        }
+
+        .tok-class {
+            color: #4ec9b0;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background: #fff;
+            margin-left: 1px;
+            vertical-align: -2px;
+            animation: cursorBlink 1s step-end infinite;
+        }
+
+        @keyframes cursorBlink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Sidebar Minimap */
+        .editor-minimap {
+            width: 64px;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-vscode);
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            overflow: hidden;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .minimap-line {
+            height: 2px;
+            background: #3c3c3c;
+            border-radius: 1px;
+        }
+
+        /* Terminal Panel */
+        .vscode-terminal {
+            height: 0px;
+            background: var(--bg-vscode);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: var(--f-mono);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .vscode-terminal.open {
+            height: 210px;
+        }
+
+        .terminal-header {
+            height: 28px;
+            background: var(--bg-vscode-side);
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8a8a8a;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .terminal-header span.on {
+            color: #fff;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 10px 16px;
+            overflow-y: auto;
+            color: #cfcfcf;
+            line-height: 1.5;
+        }
+
+        .term-line {
+            white-space: pre-wrap;
+            margin-bottom: 4px;
+        }
+
+        .term-prompt {
+            color: #3ba7ff;
+        }
+
+        .term-ok {
+            color: #3fb950;
+        }
+
+        .term-gold {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* VS Code Footer Status Bar */
+        .vscode-status-bar {
+            height: 22px;
+            background: var(--bg-vscode-status);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 0.7rem;
+            color: #fff;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .status-left,
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Large Terminal Launch Countdown */
+        #countdownBig {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--f-display);
+            font-weight: 700;
+            font-size: min(30vw, 220px);
+            color: #fff;
+            text-shadow: 0 0 40px var(--rose);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #countdownBig.show {
+            animation: countPop 1s ease;
+        }
+
+        @keyframes countPop {
+            0% {
+                opacity: 0;
+                transform: scale(1.4);
+            }
+
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+        }
+
+        /* ==========================================================================
+           4. PERSISTENT CANVAS & MOTIONS
+           ========================================================================== */
+        /* Single unified canvas for all particle effects */
+        #fireworksCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            will-change: contents;
+        }
+
+        /* confettiCanvas kept in DOM but hidden — drawing done on fireworksCanvas */
+        #confettiCanvas {
+            display: none;
+        }
+
+        #balloonLayer,
+        #particleLayer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        /* Floating Balloon styling */
+        .balloon {
+            position: absolute;
+            bottom: -140px;
+            width: 44px;
+            height: 58px;
+            border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 22%;
+            width: 26%;
+            height: 16%;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 50%;
+            filter: blur(1.5px);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            width: 1px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+
+            25% {
+                transform: translateY(-26vh) translateX(16px);
+            }
+
+            50% {
+                transform: translateY(-52vh) translateX(-16px);
+            }
+
+            75% {
+                transform: translateY(-78vh) translateX(12px);
+            }
+
+            100% {
+                transform: translateY(-125vh) translateX(0);
+                opacity: 0;
+            }
+        }
+
+        /* Ambient drifting hearts, sparkles, stars */
+        .amb-particle {
+            position: absolute;
+            user-select: none;
+            text-shadow: none;
+        }
+
+        @keyframes ambFall {
+            0% {
+                transform: translateY(-8vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.75;
+            }
+
+            100% {
+                transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(340deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes ambRise {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.6);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(var(--drift, 30px)) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           5. SCENE 4+: THE CELEBRATION STAGE
+           ========================================================================== */
+        #scene-celebration {
+            background: radial-gradient(ellipse at 50% 30%, var(--night2) 0%, var(--night) 78%);
+            z-index: 5;
+            /* Scene creates its own stacking context so internal
+               z-indices (canvas, cards) are resolved within it */
+        }
+
+        .celebration-content-container {
+            position: relative;
+            z-index: 5;
+            /* above canvas (1/2) and balloon layers (3) inside this scene */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Interactive Cake Ceremony */
+        .cake-wrapper {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            /* tall enough for candles + flames above cake */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Invisible large click-target over the whole cake area */
+        .cake-click-target {
+            position: absolute;
+            inset: -40px;
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        /* Cake elements cut logic */
+        .cake-half {
+            position: absolute;
+            bottom: 0;
+            width: 50%;
+            height: 126px;
+            transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            /* NO overflow:hidden — frosting needs to extend above */
+        }
+
+        .cake-half.left {
+            left: 0;
+            border-radius: 14px 0 0 10px;
+            transform-origin: bottom right;
+        }
+
+        .cake-half.right {
+            right: 0;
+            border-radius: 0 14px 10px 0;
+            transform-origin: bottom left;
+        }
+
+        .cake-tier {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border-radius: 6px;
+        }
+
+        .cake-tier.base {
+            bottom: 0;
+            height: 76px;
+            background: linear-gradient(160deg, #b06090 0%, #7a3558 60%, #4a1f38 100%);
+            box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.35), inset 0 3px 6px rgba(255, 200, 200, 0.15);
+        }
+
+        .cake-tier.top {
+            bottom: 70px;
+            left: 8%;
+            right: 8%;
+            height: 50px;
+            background: linear-gradient(160deg, #e090bb 0%, #b06090 55%, #7a3558 100%);
+            border-radius: 8px;
+            box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 220, 220, 0.2);
+        }
+
+        /* Frosting drips */
+        .frosting {
+            position: absolute;
+            left: -3%;
+            right: -3%;
+            top: -8px;
+            height: 20px;
+            background: radial-gradient(circle at 10px 8px, #fff9f0 38%, transparent 40%) repeat-x,
+                linear-gradient(180deg, #fff9f0 30%, transparent 100%);
+            background-size: 18px 20px, 100% 10px;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+        }
+
+        /* Frosting sits at the very TOP of the cake-half (no overrides needed) */
+
+        /* Sprinkles on cake */
+        .sprinkle {
+            position: absolute;
+            width: 4px;
+            height: 9px;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .cut-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-50%);
+            z-index: 4;
+        }
+
+        /* Candles & flickering flame — bottom must equal cake-half height */
+        .candle {
+            position: absolute;
+            bottom: 126px;
+            /* sits right on top of the cake-half */
+            width: 7px;
+            height: 30px;
+            background: linear-gradient(180deg, #fffde7, #ffe082);
+            border-radius: 2px 2px 1px 1px;
+            z-index: 6;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: -2px;
+            width: 1px;
+            height: 6px;
+            background: #5a3a1a;
+        }
+
+        .flame {
+            position: absolute;
+            top: -16px;
+            left: -3px;
+            width: 10px;
+            height: 16px;
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            background: radial-gradient(circle at 50% 70%, #fff3b0 0%, #ffb347 55%, #ff6a00 90%);
+            filter: blur(0.3px);
+            animation: flameFlicker 1.1s alternate infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flameFlicker {
+            0% {
+                transform: scale(1) rotate(-2deg);
+            }
+
+            100% {
+                transform: scale(1.15) rotate(2deg);
+            }
+        }
+
+        .flame.out {
+            animation: none;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .smoke {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(220, 220, 220, 0.5);
+            filter: blur(3px);
+            pointer-events: none;
+        }
+
+        /* Prompt instructions labels */
+        .prompt-text {
+            font-family: var(--f-body);
+            font-size: 0.85rem;
+            color: #c9b8dd;
+            opacity: 0.85;
+            animation: textPulse 1.5s alternate infinite ease-in-out;
+        }
+
+        @keyframes textPulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+
+        /* Knife swipe animations */
+        .knife {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            width: 14px;
+            height: 70px;
+            transform: translateX(-50%) rotate(-25deg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .knife .blade {
+            width: 14px;
+            height: 52px;
+            background: linear-gradient(180deg, #eee, #bbb);
+            border-radius: 3px 3px 8px 8px;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .knife .handle {
+            width: 8px;
+            height: 20px;
+            margin: 0 auto;
+            background: #5a3a2a;
+            border-radius: 3px;
+        }
+
+        .knife.swipe {
+            animation: knifeSwipe 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+        }
+
+        @keyframes knifeSwipe {
+            0% {
+                opacity: 0;
+                transform: translateX(-90px) translateY(-30px) rotate(-40deg);
+            }
+
+            25% {
+                opacity: 1;
+            }
+
+            55% {
+                opacity: 1;
+                transform: translateX(0) translateY(60px) rotate(-8deg);
+            }
+
+            80% {
+                opacity: 1;
+                transform: translateX(20px) translateY(90px) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(90px) translateY(120px) rotate(10deg);
+            }
+        }
+
+        /* Gift Box styling */
+        .gift-box-holder {
+            position: relative;
+            width: 160px;
+            height: 155px;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            background: linear-gradient(135deg, var(--gold-deep), #8a6420);
+            border-radius: 8px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 2px rgba(255, 230, 180, 0.3);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-box-holder:hover .gift-box {
+            transform: scale(1.03);
+        }
+
+        .gift-lid {
+            position: absolute;
+            bottom: 90px;
+            left: -5px;
+            right: -5px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+            transform-origin: bottom left;
+            transition: transform 1.1s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.6s ease;
+            z-index: 4;
+        }
+
+        .gift-lid.open {
+            transform: rotateX(-125deg) translateY(-6px);
+            opacity: 0.15;
+        }
+
+        .ribbon-v {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 16px;
+            height: 120px;
+            background: linear-gradient(180deg, var(--rose), var(--rose-deep));
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            bottom: 40px;
+            left: -5px;
+            right: -5px;
+            height: 16px;
+            background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+            z-index: 3;
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 26px;
+            z-index: 4;
+            transition: opacity 0.6s ease, transform 0.8s ease;
+        }
+
+        .ribbon-bow.untied {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.4) rotate(30deg);
+        }
+
+        .bow-wing {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--rose);
+            border-radius: 50% 50% 0 50%;
+        }
+
+        .bow-wing.l {
+            left: 0;
+            transform: rotate(-20deg);
+        }
+
+        .bow-wing.r {
+            right: 0;
+            transform: scaleX(-1) rotate(-20deg);
+        }
+
+        /* Sunburst ray effect behind gift — static for performance */
+        .gift-rays {
+            position: absolute;
+            width: 80vmax;
+            height: 80vmax;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            background: radial-gradient(circle, rgba(255, 210, 122, 0.18) 0%, rgba(255, 210, 122, 0.06) 40%, transparent 70%);
+        }
+
+        .gift-rays.show {
+            opacity: 1;
+        }
+
+        .gift-glow {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            width: 260px;
+            height: 260px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 210, 122, 0.35), transparent 70%);
+            filter: blur(6px);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .gift-glow.show {
+            opacity: 1;
+        }
+
+        .gift-float {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Letter card inside gift */
+        .letter-card {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: min(88vw, 460px);
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 35px 30px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px);
+            transition: opacity 1s ease, transform 1s ease, visibility 0s 1s;
+            text-align: center;
+            z-index: 22;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .letter-card.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 1s ease, transform 1s ease, visibility 0s 0s;
+        }
+
+        .letter-title {
+            font-family: var(--f-display);
+            font-weight: 700;
+            font-size: clamp(20px, 3vw, 26px);
+            color: var(--gold-soft);
+            margin: 0;
+        }
+
+        .letter-body p {
+            font-family: var(--f-body);
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #f1e6f7;
+            margin: 0;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .letter-body p.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-sign {
+            font-family: var(--f-display);
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .continue-btn {
+            align-self: center;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 9px 24px;
+            border-radius: 22px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.6s ease, background 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .continue-btn.show {
+            opacity: 1;
+        }
+
+        .continue-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==========================================================================
+           6. PHOTO SLIDESHOW SCENE
+           ========================================================================== */
+        #scene-slideshow {
+            background: #050208;
+        }
+
+        .slide-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .slide-heading {
+            font-family: var(--f-display);
+            font-size: clamp(16px, 2.2vw, 22px);
+            color: var(--gold-soft);
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: min(80vw, 420px);
+            height: min(42vh, 340px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            background: #000;
+            flex-shrink: 0;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Dynamic slides rendering layers */
+        .slide-layer {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            z-index: 2;
+        }
+
+        .slide-layer.active {
+            opacity: 1;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: -10%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(28px) brightness(0.55) saturate(1.1);
+            transform: scale(1.15);
+        }
+
+        .slide-img {
+            position: absolute;
+            inset: 0;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Ken Burns animations */
+        .kb1 {
+            animation: kbZoomInRight 9s ease-in-out forwards;
+        }
+
+        .kb2 {
+            animation: kbZoomInLeft 9s ease-in-out forwards;
+        }
+
+        .kb3 {
+            animation: kbZoomOutUp 9s ease-in-out forwards;
+        }
+
+        .kb4 {
+            animation: kbZoomInDown 9s ease-in-out forwards;
+        }
+
+        @keyframes kbZoomInRight {
+            from {
+                transform: scale(1) translate(0, 0);
+            }
+
+            to {
+                transform: scale(1.12) translate(-1.5%, 0);
+            }
+        }
+
+        @keyframes kbZoomInLeft {
+            from {
+                transform: scale(1) translate(0, 0);
+            }
+
+            to {
+                transform: scale(1.12) translate(1.5%, -1%);
+            }
+        }
+
+        @keyframes kbZoomOutUp {
+            from {
+                transform: scale(1.14) translate(0, 1%);
+            }
+
+            to {
+                transform: scale(1.02) translate(0, -1%);
+            }
+        }
+
+        @keyframes kbZoomInDown {
+            from {
+                transform: scale(1) translate(0, -1%);
+            }
+
+            to {
+                transform: scale(1.13) translate(1%, 1%);
+            }
+        }
+
+        .slide-caption-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-height: 52px;
+            text-align: center;
+        }
+
+        .slide-caption {
+            font-family: var(--f-display);
+            font-weight: 600;
+            font-size: clamp(14px, 2vw, 19px);
+            color: var(--cream);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .slide-quote {
+            font-family: var(--f-body);
+            font-style: italic;
+            font-size: clamp(11px, 1.5vw, 14px);
+            color: var(--gold-soft);
+            opacity: 0.85;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Slideshow dots indicators */
+        .slide-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .slide-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .slide-dot.on {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* Skip button removed */
+
+        /* ==========================================================================
+           7. GRAND FINALE SCENE
+           ========================================================================== */
+        #scene-finale {
+            background: radial-gradient(circle at 50% 42%, var(--night2) 0%, var(--night) 78%);
+        }
+
+        .finale-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .finale-emoji {
+            font-size: clamp(24px, 4vw, 36px);
+        }
+
+        .finale-title {
+            font-family: var(--f-display);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 4px 0;
+            font-size: clamp(22px, 4.5vw, 42px);
+            color: #fff;
+            text-shadow: 0 0 12px var(--rose), 0 0 28px var(--rose-deep);
+            animation: glowPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 12px var(--rose), 0 0 28px var(--rose-deep);
+            }
+
+            50% {
+                text-shadow: 0 0 18px var(--gold-soft), 0 0 36px var(--rose);
+            }
+        }
+
+        .finale-sub {
+            font-family: var(--f-body);
+            font-size: clamp(11px, 1.4vw, 13px);
+            color: #e9dcf3;
+            line-height: 1.7;
+            max-width: 400px;
+            margin-top: 2px;
+        }
+
+        .finale-heart {
+            font-size: 20px;
+            margin-top: 4px;
+            animation: pulseHeart 1s infinite alternate;
+        }
+
+        @keyframes pulseHeart {
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        .finale-sign {
+            font-family: var(--f-display);
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 4px;
+            font-size: 17px;
+        }
+
+        .replay-btn {
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--rose), var(--gold-deep));
+            border: none;
+            color: #1a0d10;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 26px;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 93, 162, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .replay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(255, 93, 162, 0.6);
+            filter: brightness(1.08);
+        }
+
+        /* ==========================================================================
+           8. EASTER EGG PYTHON TERMINAL
+           ========================================================================== */
+        #easterEgg {
+            position: fixed;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%) translateY(20px);
+            width: min(92vw, 480px);
+            max-height: 70vh;
+            z-index: 950;
+            background: #0d0d10;
+            border: 1px solid #2e2e36;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-family: var(--f-mono);
+            font-size: 12px;
+            color: #9ff5b0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 210, 122, 0.08) inset;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #easterEgg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        #easterEgg .egg-title {
+            color: #6a9955;
+            font-size: 11px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            user-select: none;
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 6px;
+        }
+
+        #eggBody {
+            overflow-y: auto;
+            flex: 1;
+            line-height: 1.55;
+            max-height: calc(70vh - 60px);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+        }
+
+        .easter-hint {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.15);
+            font-family: var(--f-mono);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ==========================================================================
+           9. RESPONSIVE MEDIA QUERIES (ACCESSIBILITY & PREF-MOTION)
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .slide-img.kb1,
+            .slide-img.kb2,
+            .slide-img.kb3,
+            .slide-img.kb4 {
+                animation: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .vscode-sidebar,
+            .vscode-activity-bar,
+            .editor-minimap {
+                display: none;
+            }
+
+            .vscode-header {
+                justify-content: center;
+            }
+
+            .vscode-dots {
+                position: absolute;
+                left: 15px;
+            }
+
+            .vscode-window {
+                height: 90vh;
+            }
+
+            .celebration-card {
+                padding: 25px 20px;
+                gap: 20px;
+            }
+
+            .photo-frame {
+                height: 280px;
+            }
+
+            .finale-title {
+                font-size: 1.6rem;
+            }
+
+            .letter-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* ==========================================================================
+           CELEBRATION CARD SYSTEM — show/hide per scene step
+           ========================================================================== */
+
+        /* All cards hidden by default, absolutely centred in the container */
+        .celebration-card {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 28px 28px;
+            max-width: 560px;
+            /* No overflow-y: no scrollbar, content must fit */
+            overflow: hidden;
+            text-align: center;
+            height: fit-content;
+            max-height: 94vh;
+
+            /* Card surface — solid bg for performance (no backdrop-filter) */
+            background: rgba(18, 8, 32, 0.96);
+            border: 1px solid rgba(255, 210, 122, 0.15);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 210, 122, 0.08) inset;
+
+            /* Hidden state — visibility:hidden after fade ensures zero bleed-through */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px);
+            pointer-events: none;
+            /* opacity+transform fade 0.7s, visibility hides AFTER fade (0s delay via 0.7s) */
+            transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s 0.7s;
+            z-index: 10;
+        }
+
+        /* Cake card: overflow visible NOT needed — ±58px spread fits in 560px card */
+
+        /* Visible state toggled by JS */
+        .celebration-card.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+            /* visibility shows IMMEDIATELY when becoming visible (0s delay) */
+            transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s 0s;
+        }
+
+        /* Card section heading */
+        .card-title {
+            font-family: var(--f-display);
+            font-weight: 700;
+            font-size: clamp(18px, 2.8vw, 26px);
+            color: var(--gold-soft);
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+        }
+
+        /* Gold horizontal divider */
+        .gold-thread {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            flex-shrink: 0;
+        }
+
+        /* Letter card surface — solid bg for performance */
+        .glass {
+            background: rgba(18, 8, 32, 0.97);
+            border: 1px solid rgba(255, 210, 122, 0.15);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Candle smoke puff keyframe */
+        @keyframes smokeUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-44px) translateX(var(--smokeDrift, 8px)) scale(2.8);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="shake-container" id="app">
+
+    <!-- Ambient grid overlay background -->
+    <div class="grid-overlay"></div>
+
+    <!-- Mute controls pill -->
+    <button id="muteBtn" onclick="toggleMute()" aria-label="Mute Audio">🔊 Sound</button>
+
+    <!-- Hidden audio elements using local relative assets -->
+    <audio id="audio-intro" src="music_for_video-happy-birthday-to-you-piano-version-13976.mp3" loop
+        preload="auto"></audio>
+    <audio id="audio-celebrate" src="sigmamusicart-happy-birthday-258264.mp3" loop preload="auto"></audio>
+
+    <!-- ==========================================================================
+       SCENE 1: BOOT SCREEN
+       ========================================================================== -->
+    <div id="scene-boot" class="scene active">
+        <!-- SVG Python Logo -->
+        <svg class="boot-logo" viewBox="0 0 100 100" id="boot-logo-svg"></svg>
+
+        <!-- Autoplay requirements trigger button -->
+        <button class="boot-btn" id="start-protocol-btn" onclick="initSurprise()">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4M12 6A6 6 0 0 0 6 12A6 6 0 0 0 12 18A6 6 0 0 0 18 12A6 6 0 0 0 12 6M12 8A4 4 0 0 1 16 12A4 4 0 0 1 12 16A4 4 0 0 1 8 12A4 4 0 0 1 12 8M12 10A2 2 0 0 0 10 12A2 2 0 0 0 12 14A2 2 0 0 0 14 12A2 2 0 0 0 12 10Z" />
+            </svg>
+            Initialize Surprise Protocol
+        </button>
+
+        <!-- Loader box with logging log prompts -->
+        <div class="boot-loader-box" id="boot-loader-box">
+            <div class="boot-terminal-log" id="boot-log-pane"></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="boot-progress-bar"></div>
+            </div>
+            <div class="boot-percentage" id="boot-percentage-lbl">0%</div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       SCENE 2 & 3: VS CODE CONTAINER
+       ========================================================================== -->
+    <div id="scene-vscode" class="scene">
+        <div class="vscode-window" id="vscode-window-element">
+
+            <!-- VS Code Window Header -->
+            <div class="vscode-header">
+                <div class="vscode-dots">
+                    <div class="vscode-dot dot-red"></div>
+                    <div class="vscode-dot dot-yellow"></div>
+                    <div class="vscode-dot dot-green"></div>
+                </div>
+                <div class="vscode-title">birthday_surprise.py - tamana-bhabhi-birthday - VS Code</div>
+                <div style="width: 48px;"></div> <!-- Spacer -->
+            </div>
+
+            <!-- VS Code Menubar -->
+            <div class="vscode-menubar">
+                <span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span>
+            </div>
+
+            <div class="vscode-body">
+                <!-- Activity Bar -->
+                <div class="vscode-activity-bar">
+                    <svg class="activity-icon active" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                        <path d="M4 4h7l2 2h7v12H4z" />
+                    </svg>
+                    <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                        <circle cx="10.5" cy="10.5" r="6" />
+                        <line x1="15" y1="15" x2="21" y2="21" />
+                    </svg>
+                    <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                        <circle cx="6" cy="5" r="2.2" />
+                        <circle cx="6" cy="19" r="2.2" />
+                        <circle cx="18" cy="12" r="2.2" />
+                        <path d="M6 7v10M6 12c4 0 6-3 8-3" />
+                    </svg>
+                    <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M10 8l6 4-6 4z" fill="#fff" stroke="none" />
+                    </svg>
+                    <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                        <rect x="4" y="4" width="7" height="7" rx="1" />
+                        <rect x="13" y="4" width="7" height="7" rx="1" />
+                        <rect x="4" y="13" width="7" height="7" rx="1" />
+                        <rect x="13" y="13" width="7" height="7" rx="1" />
+                    </svg>
+                </div>
+
+                <!-- Explorer Sidebar -->
+                <div class="vscode-sidebar">
+                    <div class="sidebar-title">Explorer</div>
+                    <div class="explorer-tree">
+                        <div class="tree-item" style="padding-left: 10px;">
+                            <svg class="folder-arrow" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                            <span>TAMANA-BHABHI-BIRTHDAY</span>
+                        </div>
+                        <div class="tree-item active" style="padding-left: 24px;">
+                            <span class="file-icon py-mark icon-python" id="tabPyIcon"
+                                style="width:15px;height:15px;"></span>
+                            <span>birthday_surprise.py</span>
+                        </div>
+                        <div class="tree-item" style="padding-left: 24px; opacity: 0.6;">
+                            <span class="file-icon icon-md" style="font-weight: bold; font-family: sans-serif;">M</span>
+                            <span>README.md</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workspace editor -->
+                <div class="vscode-workspace">
+
+                    <!-- Tabs bar -->
+                    <div class="vscode-tabs">
+                        <div class="vscode-tab active">
+                            <span class="file-icon py-mark icon-python" id="tabPyIconActive"
+                                style="width:15px;height:15px;"></span>
+                            <span>birthday_surprise.py</span>
+                        </div>
+                        <!-- Run play button -->
+                        <div class="run-btn-container">
+                            <button class="run-btn" id="vscode-run-btn" onclick="executeProgram()" disabled
+                                aria-label="Run Code">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Line numbers and typing area -->
+                    <div class="editor-content-wrapper" id="editorScroll">
+                        <div class="line-numbers" id="editor-line-numbers">
+                            <div>1</div>
+                        </div>
+                        <div class="code-input-area" id="editor-code-pane"></div>
+
+                        <!-- Sidebar Minimap -->
+                        <div class="editor-minimap" id="minimap"></div>
+                    </div>
+
+                    <!-- Sliding Terminal -->
+                    <div class="vscode-terminal" id="vscode-terminal-pane">
+                        <div class="terminal-header">
+                            <span>Problems</span><span>Output</span><span>Debug Console</span><span
+                                class="on">Terminal</span>
+                        </div>
+                        <div class="terminal-body" id="vscode-terminal-body"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status bar -->
+            <div class="vscode-status-bar">
+                <div class="status-left">
+                    <span>⎇ main</span>
+                    <span>↻ Synchronized</span>
+                </div>
+                <div class="status-right">
+                    <span>Ln 1, Col 1</span>
+                    <span>Spaces: 4</span>
+                    <span>UTF-8</span>
+                    <span>Python 3.11.4</span>
+                    <span style="color: var(--gold); font-weight: bold;">Happiness: 100%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big full screen countdown -->
+    <div id="countdownBig"></div>
+
+    <!-- ==========================================================================
+       SCENE 4+: THE CELEBRATION STAGE
+       ========================================================================== -->
+    <div id="scene-celebration" class="scene">
+
+        <!-- Fireworks & Confetti canvases -->
+        <canvas id="fireworksCanvas"></canvas>
+        <canvas id="confettiCanvas"></canvas>
+        <div id="balloonLayer"></div>
+        <div id="particleLayer"></div>
+
+        <div class="celebration-content-container">
+
+            <!-- SCENE 5: CAKE CEREMONY CARD — entire card is the click target -->
+            <div class="celebration-card" id="card-cake" onclick="cutCake()" style="cursor:pointer;">
+                <h2 class="card-title">🎂 Birthday Cake Ceremony 🎂</h2>
+                <div class="gold-thread"></div>
+
+                <!-- Cake stage -->
+                <div class="cake-wrapper" id="cakeStage">
+                    <div class="knife" id="knife">
+                        <div class="blade"></div>
+                        <div class="handle"></div>
+                    </div>
+
+                    <div class="candle" id="candle1" style="left:32%;">
+                        <div class="flame" id="flame1"></div>
+                    </div>
+                    <div class="candle" id="candle2" style="left:47%;">
+                        <div class="flame" id="flame2"></div>
+                    </div>
+                    <div class="candle" id="candle3" style="left:62%;">
+                        <div class="flame" id="flame3"></div>
+                    </div>
+
+                    <div class="cake-half left" id="cakeLeft">
+                        <div class="cake-tier base">
+                            <div class="sprinkle" style="background:#ff5da2;top:18px;left:20%"></div>
+                            <div class="sprinkle" style="background:#ffd27a;top:32px;left:55%;transform:rotate(45deg)">
+                            </div>
+                            <div class="sprinkle" style="background:#8fe3b0;top:48px;left:28%"></div>
+                        </div>
+                        <div class="cake-tier top">
+                            <div class="sprinkle" style="background:#ffd27a;top:10px;left:38%;transform:rotate(-30deg)">
+                            </div>
+                            <div class="sprinkle" style="background:#ff5da2;top:22px;left:18%"></div>
+                        </div>
+                        <div class="frosting"></div>
+                    </div>
+                    <div class="cake-half right" id="cakeRight">
+                        <div class="cake-tier base">
+                            <div class="sprinkle" style="background:#9cdcfe;top:20px;left:22%"></div>
+                            <div class="sprinkle" style="background:#ff5da2;top:40px;left:58%;transform:rotate(60deg)">
+                            </div>
+                            <div class="sprinkle" style="background:#ffd27a;top:52px;left:33%"></div>
+                        </div>
+                        <div class="cake-tier top">
+                            <div class="sprinkle" style="background:#8fe3b0;top:12px;left:52%"></div>
+                            <div class="sprinkle" style="background:#ffd27a;top:28px;left:22%;transform:rotate(20deg)">
+                            </div>
+                        </div>
+                        <div class="frosting"></div>
+                    </div>
+
+                    <!-- Plate under cake -->
+                    <div
+                        style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:120%;height:12px;background:linear-gradient(180deg,#e8b4ce,#c080a0);border-radius:50%;z-index:1;">
+                    </div>
+                    <div class="cut-line"></div>
+                </div>
+
+                <p class="prompt-text" id="cakeHint">🔪 Click anywhere here to cut the cake!</p>
+            </div>
+
+            <!-- SCENE 7: GIFT BOX CARD -->
+            <div class="celebration-card" id="card-gift">
+                <h2 class="card-title">🎁 A Gift For You 🎁</h2>
+                <div class="gold-thread"></div>
+
+                <div class="gift-rays" id="giftRays"></div>
+                <div class="gift-glow" id="giftGlow"></div>
+                <div class="gift-box-holder" id="giftBoxHolder" onclick="openGift()">
+                    <div class="ribbon-bow" id="ribbonBow">
+                        <div class="bow-wing l"></div>
+                        <div class="bow-wing r"></div>
+                    </div>
+                    <div class="gift-lid" id="giftLid"></div>
+                    <div class="ribbon-v"></div>
+                    <div class="ribbon-h"></div>
+                    <div class="gift-box"></div>
+                </div>
+
+                <p class="prompt-text" id="gift-instruction-label">Click the box to open your gift.</p>
+            </div>
+
+            <!-- SCENE 7: RISING BIRTHDAY LETTER (OVERLAY OVER BOX) -->
+            <div class="letter-card glass" id="letterCard">
+                <h2 class="letter-title">Dearest Tamana Bhabhi,</h2>
+                <div class="gold-thread"></div>
+                <div class="letter-body" id="letterBody">
+                    <p>May your smile always shine. ✨</p>
+                    <p>May your dreams always come true. 🌟</p>
+                    <p>May your Python code always run perfectly. 🐍</p>
+                    <p>May happiness always stay with you. 🌸</p>
+                    <p>Wishing you health, success, laughter and endless joy. 🎁</p>
+                </div>
+                <div class="letter-sign">
+                    With lots of love and best wishes,<br>
+                    <strong>Hardik</strong>
+                </div>
+                <button class="continue-btn" id="continueBtn" onclick="closeLetter()">View Precious Memories ➝</button>
+            </div>
+
+            <!-- SCENE 8: PHOTO SLIDESHOW CARD -->
+            <div class="celebration-card slideshow-card" id="card-slideshow" style="max-width: 580px; padding: 20px;">
+                <h2 class="card-title">✨ Beautiful Journey ✨</h2>
+                <div class="gold-thread"></div>
+
+                <div class="photo-frame" id="photoFrame"></div>
+
+                <div class="slide-caption-wrapper">
+                    <div class="slide-caption" id="slideCaption">Memories</div>
+                    <div class="slide-quote" id="slideQuote"></div>
+                </div>
+
+                <div class="slide-dots" id="slideDots"></div>
+            </div>
+
+            <!-- SCENE 9: GRAND FINALE CARD -->
+            <div class="celebration-card finale-card" id="card-finale"
+                style="max-width:560px;padding:28px 28px;gap:12px;">
+                <div class="finale-emoji">🎉</div>
+                <h1 class="finale-title">HAPPY BIRTHDAY<br>TAMANA BHABHI!</h1>
+                <div class="finale-emoji">🎉</div>
+                <div class="gold-thread"></div>
+
+                <p class="finale-sub">
+                    May every year bring more happiness than the last.<br>
+                    May your Python code always compile successfully.<br>
+                    May your dreams always become reality.<br>
+                    Stay blessed forever.
+                </p>
+
+                <div class="finale-heart">❤️</div>
+                <div class="finale-sign">Hardik</div>
+
+                <button class="replay-btn" onclick="restartSurprise()">Restart Celebration ⟲</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BONUS: EASTER EGG FLOATING PYTHON TERMINAL -->
+    <div id="easterEgg">
+        <div class="egg-title">🐍 PYTHON SHELL — Birthday Module</div>
+        <div id="eggBody"></div>
+    </div>
+
+    <!-- Small visual reminder about hidden key feature -->
+    <div class="easter-hint">Press 'P' for Python Shell</div>
+
+    <!-- ==========================================================================
+       CORE JAVASCRIPT ANIMATION ENGINE
+       ========================================================================== -->
+    <script>
+        // --- State Machine Config & Assets (Using Local References) ---
+        const photoFiles = [
+            'WhatsApp_Image_2026-07-01_at_12.51.34_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.40_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.42_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.45_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.46_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.47_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.49_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.51_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.52_AM.jpeg',
+            'WhatsApp_Image_2026-07-01_at_12.51.54_AM.jpeg'
+        ];
+
+        const photoCaptions = [
+            'Beautiful Memories ✨',
+            'Happy Moments Shared 💖',
+            'Forever Smiling & Bright 😊',
+            'A Wonderful Journey of Life 🌟',
+            'Stay Blessed & Happy Always 🌸',
+            'The Finest Rajasthani Coder 🐪',
+            'Coding Dreams Into Reality 🐍',
+            'Laughter, Joy & Family Warmth 💕',
+            'Wishing You Endless Happiness 🎁',
+            'Happy Birthday Tamana Bhabhi! 🎂'
+        ];
+
+        const photoQuotes = [
+            '"Every smile tells a story."',
+            '"Cherished memories."',
+            '"Keep shining."',
+            '"Happy Birthday Tamana Bhabhi ❤️"',
+            '"Wishing you endless laughter."',
+            '"Rajasthan\'s pride in tech 🐪"',
+            '"Success, health, and joy always."',
+            '"Moments that make us smile."',
+            '"Coding bright futures ahead ✨"',
+            '"Blessed to have you in our lives 🌸"'
+        ];
+
+        const pythonCodeToType = `import happiness
+from memories import photo_collection
+from family import hardik
+
+# Rajasthani Python Developer Profile
+bhabhi = {
+    "name": "Tamana Bhabhi",
+    "role": "Senior Python Developer",
+    "origin": "Rajasthan 🐪",
+    "skills": ["Python", "Django", "Data Analytics", "Smiling"]
+}
+
+def run_celebration_protocol():
+    print("Connecting to Happiness Server...")
+    time.sleep(1)
+    
+    # Load 10 precious memories
+    photos = photo_collection.load_all()
+    
+    # Compile wishes
+    wishes = hardik.compile_heartfelt_wishes()
+    
+    # Trigger celebration layout
+    happiness.trigger_celebration(
+        target=bhabhi["name"],
+        cake=True,
+        fireworks=True,
+        music="sigmamusicart-happy-birthday-258264.mp3"
+    )
+
+if __name__ == "__main__":
+    run_celebration_protocol()`;
+
+        const PY_LOGO = `<path d="M50 6c-9 0-16 2-16 9v10h17v3H22c-7 0-13 6-13 17s6 17 13 17h8V52c0-7 6-13 13-13h17c6 0 11-5 11-11V15c0-7-9-9-21-9z" fill="#4584b6"/>
+<circle cx="40" cy="16" r="3" fill="#fff"/>
+<path d="M50 94c9 0 16-2 16-9V75H49v-3h29c7 0 13-6 13-17s-6-17-13-17h-8v10c0 7-6 13-13 13H40c-6 0-11 5-11 11v15c0 7 9 9 21 9z" fill="#ffde57"/>
+<circle cx="60" cy="84" r="3" fill="#fff"/>`;
+
+        // Render Python logos in boot/VS Code
+        document.querySelectorAll('.py-mark, .boot-logo').forEach(el => {
+            if (!el.innerHTML.trim()) el.innerHTML = PY_LOGO;
+        });
+
+        // Track state variables
+        let currentScene = 'boot';
+        let isCodeTyped = false;
+        let isCakeCut = false;
+        let isGiftOpened = false;
+        let slideshowTimer = null;
+        let activeSlideIndex = 0;
+        let isMuted = false;
+
+        const music1 = document.getElementById('audio-intro');
+        const music2 = document.getElementById('audio-celebrate');
+
+        // --- Synthesizer Web Audio API click/tone player ---
+        let audioCtx = null;
+        let clickGain = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                clickGain = audioCtx.createGain();
+                clickGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playClick(freqBase) {
+            if (!audioCtx || isMuted) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.value = (freqBase || 650) + Math.random() * 400;
+            g.gain.setValueAtTime(0.04, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+            osc.connect(g);
+            g.connect(clickGain);
+            osc.start(t);
+            osc.stop(t + 0.04);
+        }
+
+        function playTone(freq, dur, vol) {
+            if (!audioCtx || isMuted) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(vol || 0.12, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(g);
+            g.connect(clickGain);
+            osc.start(t);
+            osc.stop(t + dur + 0.05);
+        }
+
+        // --- Smooth Audio Cross-Fading Engine ---
+        function fadeAudio(el, to, ms) {
+            const from = el.volume;
+            const start = performance.now();
+            function step(now) {
+                const p = Math.min(1, (now - start) / ms);
+                el.volume = Math.min(1, Math.max(0, from + (to - from) * p));
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        function crossfadeToMusic2() {
+            music2.currentTime = 0;
+            music2.play().catch(() => { });
+            fadeAudio(music1, 0, 2200);
+            fadeAudio(music2, 0.6, 2400);
+            setTimeout(() => music1.pause(), 2300);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('muteBtn').textContent = isMuted ? '🔇 Muted' : '🔊 Sound';
+            music1.muted = isMuted;
+            music2.muted = isMuted;
+        }
+
+        // --- Scene Transition Manager ---
+        function goTo(sceneId) {
+            document.querySelectorAll('.scene').forEach(s => {
+                s.classList.remove('active');
+            });
+            const map = {
+                boot: 'scene-boot',
+                vscode: 'scene-vscode',
+                celebration: 'scene-celebration'
+            };
+            const el = document.getElementById(map[sceneId]);
+            if (el) {
+                el.classList.add('active');
+                currentScene = sceneId;
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function shakeScreen() {
+            const app = document.getElementById('app');
+            app.classList.add('shake');
+            setTimeout(() => app.classList.remove('shake'), 500);
+        }
+
+        // --- Scene 1: Initializing Boot Protocols ---
+        function initSurprise() {
+            initAudio();
+            document.getElementById('start-protocol-btn').style.display = 'none';
+            document.getElementById('boot-loader-box').style.display = 'flex';
+
+            // Fade in intro music
+            music1.volume = 0;
+            music1.play().catch(() => { });
+            fadeAudio(music1, 0.55, 1800);
+
+            runBootSequence();
+        }
+
+        async function runBootSequence() {
+            const linesEl = document.getElementById('boot-log-pane');
+            const fill = document.getElementById('boot-progress-bar');
+            const pct = document.getElementById('boot-percentage-lbl');
+
+            spawnBootParticles();
+
+            const bootLogs = [
+                'Initializing Birthday Surprise...',
+                'Loading Python Runtime Env...',
+                'Connecting to Happiness Server...',
+                'Establishing connection: OK (ping 10ms)',
+                'Loading Precious Memories...',
+                'Caching image assets...',
+                'Validating Developer Credentials... OK',
+                'Compiling Hardik\'s birthday cards...',
+                'Preparing Birthday Protocol...'
+            ];
+
+            for (let i = 0; i < bootLogs.length; i++) {
+                const line = document.createElement('div');
+                line.className = 'boot-terminal-line';
+                line.innerHTML = '<span class="dot">&gt;&gt;&gt;</span> ' + bootLogs[i];
+                linesEl.appendChild(line);
+                linesEl.scrollTop = linesEl.scrollHeight;
+
+                playTone(520 + i * 40, 0.15, 0.06);
+
+                const targetPercent = Math.round(((i + 1) / bootLogs.length) * 100);
+                await animatePercent(fill, pct, targetPercent);
+                await sleep(220);
+            }
+
+            await sleep(400);
+            goTo('vscode');
+            await sleep(500);
+            startCodingSim();
+        }
+
+        function animatePercent(fill, pct, target) {
+            return new Promise(resolve => {
+                let current = parseInt(pct.textContent) || 0;
+                fill.style.width = target + '%';
+                const step = () => {
+                    current += 2;
+                    if (current >= target) {
+                        current = target;
+                        pct.textContent = current + '%';
+                        resolve();
+                        return;
+                    }
+                    pct.textContent = current + '%';
+                    requestAnimationFrame(step);
+                };
+                step();
+            });
+        }
+
+        function spawnBootParticles() {
+            const scene = document.getElementById('scene-boot');
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement('div');
+                p.className = 'boot-particle';
+                const size = 2 + Math.random() * 3;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.opacity = (0.2 + Math.random() * 0.5).toFixed(2);
+                p.style.animation = `bootFloat ${4 + Math.random() * 4}s infinite ease-in-out`;
+                scene.appendChild(p);
+            }
+        }
+
+        // --- Scene 2: Interactive Typing Simulation ---
+        async function startCodingSim() {
+            const editor = document.getElementById('editor-code-pane');
+            const linesColumn = document.getElementById('editor-line-numbers');
+            const minimap = document.getElementById('minimap');
+
+            let typedText = "";
+            let codeIndex = 0;
+            let lineCount = 1;
+
+            // Generate minimap representation
+            function buildMinimap() {
+                minimap.innerHTML = '';
+                const codeLines = pythonCodeToType.split('\n');
+                codeLines.forEach(line => {
+                    const bar = document.createElement('div');
+                    bar.className = 'minimap-line';
+                    const length = line.trim().length;
+                    bar.style.width = Math.max(6, Math.min(56, length * 1.1)) + 'px';
+
+                    const isComment = line.trim().startsWith('#');
+                    const isKw = line.trim().startsWith('import') || line.trim().startsWith('from') || line.trim().startsWith('def') || line.trim().startsWith('if') || line.trim().startsWith('class');
+
+                    bar.style.background = isComment ? '#5c6370' : isKw ? '#c678dd' : '#3c3c3c';
+                    minimap.appendChild(bar);
+                });
+            }
+            buildMinimap();
+
+            function getTypingDelay() {
+                const char = pythonCodeToType[codeIndex];
+                if (char === '\n') return 380;
+                if (char === ' ' || char === '\t') return 25;
+                if (char === '.' || char === '(' || char === ')') return 120;
+                return 30 + Math.random() * 50;
+            }
+
+            function tickTypist() {
+                if (codeIndex < pythonCodeToType.length) {
+                    // Typo simulation on "def run_celebration_protocol"
+                    if (codeIndex === 283 && !this.correctedTypo) {
+                        typedText += "def cel";
+                        editor.innerHTML = highlightPython(typedText) + '<span class="typing-cursor"></span>';
+                        playClick();
+                        this.correctedTypo = true;
+
+                        setTimeout(() => {
+                            // Backspace two characters
+                            typedText = typedText.substring(0, typedText.length - 2);
+                            editor.innerHTML = highlightPython(typedText) + '<span class="typing-cursor"></span>';
+                            playClick(100);
+
+                            setTimeout(() => {
+                                tickTypist();
+                            }, 250);
+                        }, 400);
+                        return;
+                    }
+
+                    const nextChar = pythonCodeToType[codeIndex];
+                    typedText += nextChar;
+                    codeIndex++;
+
+                    if (nextChar === '\n') {
+                        lineCount++;
+                        linesColumn.innerHTML = Array.from({ length: lineCount }, (_, i) => `<div>${i + 1}</div>`).join('');
+                    }
+
+                    editor.innerHTML = highlightPython(typedText) + '<span class="typing-cursor"></span>';
+                    playClick();
+
+                    // Auto scroll editor
+                    const editorScroll = document.getElementById('editorScroll');
+                    editorScroll.scrollTop = editorScroll.scrollHeight;
+
+                    setTimeout(tickTypist, getTypingDelay());
+                } else {
+                    isCodeTyped = true;
+                    const runBtn = document.getElementById('vscode-run-btn');
+                    runBtn.removeAttribute('disabled');
+                    runBtn.classList.add('pulse-glow');
+                }
+            }
+
+            tickTypist();
+        }
+
+        // Python Syntax Highlighter
+        function highlightPython(code) {
+            let escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return escaped
+                .replace(/(#[^\n]*)/g, '<span class="tok-com">$1</span>')
+                .replace(/\b(import|from|def|return|if|else|elif|for|in|while|print|time|sleep|class)\b/g, '<span class="tok-kw">$1</span>')
+                .replace(/(".*?"|'.*?')/g, '<span class="tok-str">$1</span>')
+                .replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>')
+                .replace(/\b(print|sleep|load_all|compile_heartfelt_wishes|trigger_celebration)\b(?=\()/g, '<span class="tok-fn">$1</span>')
+                .replace(/\b(bhabhi|photo_collection|hardik|wishes|photos)\b/g, '<span class="tok-var">$1</span>')
+                .replace(/\b(TamanaBhabhi)\b/g, '<span class="tok-class">$1</span>');
+        }
+
+        // --- Scene 3: Run Execution & Terminal Logs ---
+        async function executeProgram() {
+            if (!isCodeTyped) return;
+
+            const runBtn = document.getElementById('vscode-run-btn');
+            runBtn.classList.remove('pulse-glow');
+            runBtn.setAttribute('disabled', 'true');
+
+            document.getElementById('vscode-terminal-pane').classList.add('open');
+            await sleep(400);
+
+            await typeTerminalLine('PS C:\\Users\\Hardik\\tamana-bhabhi-birthday> ', 'python birthday_surprise.py');
+            await sleep(300);
+
+            await printProgressBar('Importing Happiness...');
+            await printProgressBar('Loading Memories...');
+            await printLine('Checking Smile...');
+            await printLine('✔ Success', 'term-ok');
+            await sleep(150);
+            await printLine('Finding Best Python Developer...');
+            await printLine('✔ Found: TAMANA BHABHI', 'term-ok');
+            await sleep(150);
+            await printProgressBar('Compiling Birthday Wishes...');
+            await printLine('Launching Birthday Surprise...', 'term-gold');
+            await sleep(400);
+            await runCountdown();
+        }
+
+        async function typeTerminalLine(promptText, command) {
+            const body = document.getElementById('vscode-terminal-body');
+            const line = document.createElement('div');
+            line.className = 'term-line';
+
+            const p = document.createElement('span');
+            p.className = 'term-prompt';
+            p.textContent = promptText;
+            line.appendChild(p);
+
+            const c = document.createElement('span');
+            line.appendChild(c);
+            body.appendChild(line);
+            body.scrollTop = body.scrollHeight;
+
+            for (const ch of command) {
+                c.textContent += ch;
+                playClick(700);
+                body.scrollTop = body.scrollHeight;
+                await sleep(35 + Math.random() * 35);
+            }
+        }
+
+        async function printLine(text, cls) {
+            const body = document.getElementById('vscode-terminal-body');
+            const line = document.createElement('div');
+            line.className = 'term-line' + (cls ? ' ' + cls : '');
+            line.textContent = text;
+            body.appendChild(line);
+            body.scrollTop = body.scrollHeight;
+            await sleep(15);
+        }
+
+        async function printProgressBar(label) {
+            await printLine(label);
+            const body = document.getElementById('vscode-terminal-body');
+            const line = document.createElement('div');
+            line.className = 'term-line term-ok';
+            body.appendChild(line);
+            body.scrollTop = body.scrollHeight;
+
+            let bar = '';
+            for (let i = 0; i < 10; i++) {
+                bar += '██';
+                line.textContent = bar;
+                await sleep(45);
+            }
+            line.textContent = bar + ' 100%';
+            await sleep(120);
+        }
+
+        async function runCountdown() {
+            const el = document.getElementById('countdownBig');
+            for (const n of ['3', '2', '1']) {
+                el.textContent = n;
+                el.classList.remove('show');
+                void el.offsetWidth;
+                el.classList.add('show');
+
+                playTone(300 + (n === '1' ? 200 : 0), 0.5, 0.18);
+                await sleep(950);
+            }
+            el.classList.remove('show');
+            shakeScreen();
+
+            // Trigger visual transitions to Celebration Stage
+            const vsCodeWindow = document.getElementById('vscode-window-element');
+            vsCodeWindow.style.transform = 'scale(0.85)';
+            vsCodeWindow.style.opacity = '0';
+
+            setTimeout(() => {
+                goTo('celebration');
+                startFireworks();
+                startConfetti();
+                releaseBalloons(16);
+
+                setTimeout(() => {
+                    document.getElementById('card-cake').classList.add('visible');
+                }, 800);
+            }, 650);
+        }
+
+        // ==========================================================================
+        // FIREWORKS / CONFETTI / BALLOONS / PARTICLE ENGINE
+        // ==========================================================================
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const cfCanvas = document.getElementById('confettiCanvas');
+
+        function resizeCanvas(c) {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas(fwCanvas);
+            resizeCanvas(cfCanvas);
+        });
+        resizeCanvas(fwCanvas);
+        resizeCanvas(cfCanvas);
+
+        // Fireworks + Confetti unified canvas engine
+        let fwParticles = [];
+        let cfParticlesShared = [];
+        let launchChance = 0.025;
+        let isFireworksActive = false;
+        let unifiedRafId = null;
+
+        function startFireworks() {
+            isFireworksActive = true;
+            const ctx = fwCanvas.getContext('2d');
+            const colors = ['#ff5da2', '#ffd27a', '#8fe3b0', '#9cdcfe', '#c586c0', '#ff8e53', '#ffffff'];
+
+            function explode(x, y) {
+                const count = 18 + Math.floor(Math.random() * 10);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count;
+                    const speed = 1.5 + Math.random() * 2.5;
+                    fwParticles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        decay: 0.014 + Math.random() * 0.006,
+                        color
+                    });
+                }
+            }
+
+            let lastLaunch = 0;
+            function getDelay() {
+                return launchChance > 0.05 ? 1800 : 3000;
+            }
+
+            function draw(now) {
+                if (!isFireworksActive && fwParticles.length === 0 && cfParticlesShared.length === 0) {
+                    ctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+                    unifiedRafId = null;
+                    return;
+                }
+
+                // Launch firework on timer
+                if (isFireworksActive && now - lastLaunch > getDelay()) {
+                    lastLaunch = now;
+                    explode(
+                        80 + Math.random() * (fwCanvas.width - 160),
+                        50 + Math.random() * (fwCanvas.height * 0.4)
+                    );
+                }
+
+                ctx.fillStyle = 'rgba(9, 10, 15, 0.22)';
+                ctx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+                // Draw firework particles
+                fwParticles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.04;
+                    p.life -= p.decay;
+                    if (p.life <= 0) return;
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+                });
+                fwParticles = fwParticles.filter(p => p.life > 0);
+
+                // Draw confetti particles on same canvas
+                cfParticlesShared.forEach(p => {
+                    p.y += p.speed;
+                    p.x += p.drift;
+                    p.rot += p.rotSpeed;
+                    if (p.y > fwCanvas.height + 20) { p.y = -10; p.x = Math.random() * fwCanvas.width; }
+                    ctx.save();
+                    ctx.globalAlpha = 0.85;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                ctx.globalAlpha = 1;
+                unifiedRafId = requestAnimationFrame(draw);
+            }
+            unifiedRafId = requestAnimationFrame(draw);
+        }
+
+        // Confetti — now feeds into shared canvas; old cfCanvas is unused
+        let isConfettiActive = false;
+
+        function startConfetti(durationMs) {
+            isConfettiActive = true;
+            const colors = ['#ff5da2', '#ffd27a', '#8fe3b0', '#9cdcfe', '#c586c0', '#ff8e53'];
+            cfParticlesShared = [];
+
+            for (let i = 0; i < 35; i++) {
+                cfParticlesShared.push({
+                    x: Math.random() * (fwCanvas.width || window.innerWidth),
+                    y: -10 - Math.random() * 300,
+                    w: 5 + Math.random() * 4,
+                    h: 8 + Math.random() * 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: 1.2 + Math.random() * 1.8,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 5,
+                    drift: (Math.random() - 0.5) * 1
+                });
+            }
+
+            // Auto-clear confetti after duration
+            const dur = durationMs || 6000;
+            setTimeout(() => {
+                cfParticlesShared = [];
+                isConfettiActive = false;
+            }, dur);
+        }
+
+        // HTML floating balloons — capped to avoid DOM bloat
+        function releaseBalloons(count) {
+            const colors = ['#ff5da2', '#c586c0', '#9cdcfe', '#ffd27a', '#ff8e53', '#8fe3b0'];
+            const layer = document.getElementById('balloonLayer');
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    if (layer.childElementCount >= 8) return; // cap
+                    const b = document.createElement('div');
+                    b.className = 'balloon';
+                    b.style.left = (5 + Math.random() * 88) + '%';
+                    b.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    const dur = 9 + Math.random() * 4;
+                    b.style.animation = `floatUp ${dur}s ease-in forwards`;
+                    layer.appendChild(b);
+                    setTimeout(() => b.remove(), dur * 1000 + 300);
+                }, i * 300);
+            }
+        }
+
+        let balloonLoopTimer = null;
+        function releaseBalloonsLoop() {
+            if (balloonLoopTimer) return;
+            releaseBalloons(5);
+            balloonLoopTimer = setInterval(() => releaseBalloons(3), 9000);
+        }
+
+        // Ambient floating particles (hearts, sparkles, flowers)
+        let ambientTimer = null;
+        function startAmbientParticles() {
+            stopAmbientParticles();
+            const layer = document.getElementById('particleLayer');
+            const glyphs = ['❤️', '🌸', '✨', '💛', '🌺'];
+
+            ambientTimer = setInterval(() => {
+                // Cap DOM particles to avoid buildup
+                if (layer.childElementCount >= 6) return;
+
+                const p = document.createElement('div');
+                p.className = 'amb-particle';
+                p.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.fontSize = (14 + Math.random() * 10) + 'px';
+                p.style.setProperty('--drift', (Math.random() * 50 - 25) + 'px');
+
+                const rise = Math.random() < 0.5;
+                p.style.top = rise ? '100%' : '-6%';
+                const dur = 8 + Math.random() * 4;
+                p.style.animation = `${rise ? 'ambRise' : 'ambFall'} ${dur}s linear forwards`;
+
+                layer.appendChild(p);
+                setTimeout(() => p.remove(), dur * 1000);
+            }, 1400);
+        }
+
+        function stopAmbientParticles() {
+            if (ambientTimer) {
+                clearInterval(ambientTimer);
+                ambientTimer = null;
+            }
+        }
+
+        // --- Scene 5: Cake Cutting Interactions ---
+        function cutCake() {
+            if (isCakeCut) return;
+            isCakeCut = true;
+
+            const stage = document.getElementById('cakeStage');
+            document.getElementById('cakeHint').style.opacity = '0';
+
+            const knife = document.getElementById('knife');
+            knife.classList.add('swipe');
+            playTone(500, 0.12, 0.1);
+
+            setTimeout(() => {
+                document.getElementById('cakeLeft').style.transform = 'translateX(-52px) rotate(-10deg)';
+                document.getElementById('cakeRight').style.transform = 'translateX(52px) rotate(10deg)';
+
+                // Blow out flames and spawn smoke
+                ['flame1', 'flame2', 'flame3'].forEach((id, i) => {
+                    setTimeout(() => {
+                        const flameNode = document.getElementById(id);
+                        flameNode.classList.add('out');
+                        spawnSmoke(flameNode.parentElement);
+                    }, i * 140);
+                });
+
+                playTone(220, 0.3, 0.12);
+                shakeScreen();
+                startConfetti(5000);
+
+                // Crossfade audio tracks smoothly
+                crossfadeToMusic2();
+            }, 600);
+
+            // Hold and transition to Gift Box Card
+            setTimeout(() => {
+                document.getElementById('card-cake').classList.remove('visible');
+                setTimeout(() => {
+                    document.getElementById('card-gift').classList.add('visible');
+                }, 850);
+            }, 3200);
+        }
+
+        function spawnSmoke(candleEl) {
+            for (let i = 0; i < 4; i++) {
+                const s = document.createElement('div');
+                s.className = 'smoke';
+                s.style.left = (10 + Math.random() * 4) + 'px';
+                s.style.top = '-16px';
+                s.style.animation = `smokeUp ${1.2 + Math.random() * 0.6}s ease-out forwards`;
+                candleEl.appendChild(s);
+                setTimeout(() => s.remove(), 2000);
+            }
+        }
+
+        // --- Scene 7: Gift Box Open Interactions ---
+        async function openGift() {
+            if (isGiftOpened) return;
+            isGiftOpened = true;
+
+            document.getElementById('gift-instruction-label').textContent = '🎁 The Gift is Opened! 🎁';
+            document.getElementById('giftRays').classList.add('show');
+            document.getElementById('giftGlow').classList.add('show');
+
+            await sleep(400);
+            document.getElementById('ribbonBow').classList.add('untied');
+            playTone(700, 0.2, 0.1);
+
+            await sleep(400);
+            document.getElementById('giftLid').classList.add('open');
+            playTone(500, 0.3, 0.12);
+            spawnGiftFloats();
+
+            await sleep(900);
+            document.getElementById('card-gift').classList.remove('visible');
+
+            setTimeout(async () => {
+                const letter = document.getElementById('letterCard');
+                letter.classList.add('show');
+
+                // Automate volume down to give the letter reading scene reading intimacy
+                fadeAudio(music2, 0.25, 2000);
+
+                const paras = document.querySelectorAll('#letterBody p');
+                for (const p of paras) {
+                    await sleep(650);
+                    p.classList.add('show');
+                    playTone(640, 0.18, 0.06);
+                }
+                await sleep(500);
+                document.getElementById('continueBtn').classList.add('show');
+            }, 600);
+        }
+
+        function spawnGiftFloats() {
+            const glyphs = ['🌸', '💛', '❤️', '✨'];
+            const holder = document.getElementById('giftBoxHolder');
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => {
+                    const f = document.createElement('div');
+                    f.className = 'gift-float';
+                    f.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                    f.style.left = (30 + Math.random() * 40) + '%';
+                    f.style.bottom = '40%';
+                    f.style.animation = `ambRise ${2.6 + Math.random() * 1.6}s ease-out forwards`;
+                    f.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+                    holder.appendChild(f);
+                    setTimeout(() => f.remove(), 4500);
+                }, i * 140);
+            }
+        }
+
+        function closeLetter() {
+            document.getElementById('letterCard').classList.remove('show');
+
+            // Restore volume up for the slideshow
+            fadeAudio(music2, 0.6, 2000);
+
+            setTimeout(() => {
+                document.getElementById('card-slideshow').classList.add('visible');
+                startSlideshow();
+            }, 850);
+        }
+
+        // --- Scene 8: Photo Slideshow Presentation ---
+        function buildSlideDots() {
+            const dotsEl = document.getElementById('slideDots');
+            dotsEl.innerHTML = '';
+            photoFiles.forEach((_, i) => {
+                const d = document.createElement('div');
+                d.className = 'slide-dot' + (i === 0 ? ' on' : '');
+                dotsEl.appendChild(d);
+            });
+        }
+
+        function showSlide(i) {
+            const frame = document.getElementById('photoFrame');
+            const layer = document.createElement('div');
+            layer.className = 'slide-layer';
+
+            // Blurred background image
+            const bg = document.createElement('div');
+            bg.className = 'slide-bg';
+            bg.style.backgroundImage = `url(${photoFiles[i]})`;
+
+            // Focused front image with Ken Burns animation
+            const img = document.createElement('div');
+            img.className = 'slide-img kb' + ((i % 4) + 1);
+            img.style.backgroundImage = `url(${photoFiles[i]})`;
+
+            layer.appendChild(bg);
+            layer.appendChild(img);
+            frame.appendChild(layer);
+
+            requestAnimationFrame(() => layer.classList.add('active'));
+
+            const oldLayers = frame.querySelectorAll('.slide-layer');
+            if (oldLayers.length > 2) {
+                oldLayers[0].remove();
+            }
+
+            document.getElementById('slideCaption').textContent = photoCaptions[i];
+            document.getElementById('slideQuote').textContent = photoQuotes[i];
+
+            document.querySelectorAll('.slide-dot').forEach((d, idx) => d.classList.toggle('on', idx === i));
+        }
+
+        function startSlideshow() {
+            buildSlideDots();
+            activeSlideIndex = 0;
+            document.getElementById('photoFrame').innerHTML = '';
+            showSlide(0);
+            startAmbientParticles();
+
+            if (slideshowTimer) clearInterval(slideshowTimer);
+            slideshowTimer = setInterval(() => {
+                activeSlideIndex++;
+                if (activeSlideIndex >= photoFiles.length) {
+                    clearInterval(slideshowTimer);
+                    slideshowTimer = null;
+                    setTimeout(goToFinale, 1600);
+                    return;
+                }
+                showSlide(activeSlideIndex);
+            }, 4600);
+        }
+
+        function goToFinale() {
+            if (slideshowTimer) {
+                clearInterval(slideshowTimer);
+                slideshowTimer = null;
+            }
+            document.getElementById('card-slideshow').classList.remove('visible');
+
+            setTimeout(() => {
+                document.getElementById('card-finale').classList.add('visible');
+
+                // Amp up fireworks frequency for grand finale — engine already running
+                launchChance = 0.08;
+                releaseBalloonsLoop();
+                if (!ambientTimer) startAmbientParticles();
+            }, 850);
+        }
+
+        // --- Scene 9: Replaying the celebration loop ---
+        function restartSurprise() {
+            isCakeCut = false;
+            isGiftOpened = false;
+            isFireworksActive = false;
+            isConfettiActive = false;
+            cfParticlesShared = [];
+            fwParticles = [];
+            launchChance = 0.025;
+
+            // Clean intervals
+            if (balloonLoopTimer) {
+                clearInterval(balloonLoopTimer);
+                balloonLoopTimer = null;
+            }
+            stopAmbientParticles();
+
+            // Clear slideshow DOM
+            document.getElementById('photoFrame').innerHTML = '';
+            document.getElementById('slideDots').innerHTML = '';
+            document.getElementById('slideCaption').textContent = '';
+            document.getElementById('slideQuote').textContent = '';
+
+            // Clear letter paragraphs
+            document.querySelectorAll('#letterBody p').forEach(p => p.classList.remove('show'));
+            document.getElementById('continueBtn').classList.remove('show');
+            document.getElementById('letterCard').classList.remove('show');
+
+            // Reset SVG models
+            document.getElementById('cakeLeft').style.transform = 'none';
+            document.getElementById('cakeRight').style.transform = 'none';
+            document.getElementById('knife').classList.remove('swipe');
+            ['flame1', 'flame2', 'flame3'].forEach(id => document.getElementById(id).classList.remove('out'));
+            document.getElementById('cakeHint').style.opacity = '1';
+
+            document.getElementById('ribbonBow').classList.remove('untied');
+            document.getElementById('giftLid').classList.remove('open');
+            document.getElementById('giftRays').classList.remove('show');
+            document.getElementById('giftGlow').classList.remove('show');
+            document.getElementById('gift-instruction-label').textContent = 'Click the box to open your gift.';
+
+            // Reset cards visibility
+            document.getElementById('card-finale').classList.remove('visible');
+            document.getElementById('card-cake').classList.remove('visible');
+            document.getElementById('card-gift').classList.remove('visible');
+            document.getElementById('card-slideshow').classList.remove('visible');
+
+            // FADE OUT celebration music, play intro
+            fadeAudio(music2, 0, 1800);
+            music1.currentTime = 0;
+            music1.play().catch(() => { });
+            fadeAudio(music1, 0.55, 2000);
+            setTimeout(() => music2.pause(), 1900);
+
+            // Re-render VS Code UI
+            document.getElementById('vscode-terminal-pane').classList.remove('open');
+            document.getElementById('vscode-terminal-body').innerHTML = '';
+
+            const vsCodeWindow = document.getElementById('vscode-window-element');
+            vsCodeWindow.style.transform = 'scale(1)';
+            vsCodeWindow.style.opacity = '1';
+
+            goTo('vscode');
+
+            // Re-enable typing button
+            const runBtn = document.getElementById('vscode-run-btn');
+            runBtn.removeAttribute('disabled');
+            runBtn.classList.add('pulse-glow');
+        }
+
+        // --- Bonus Feature: Python Easter Egg Shell ---
+        let eggOpen = false;
+        let eggTimeout = null;
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key && e.key.toLowerCase() === 'p' && currentScene !== 'boot') {
+                toggleEasterEgg();
+            }
+        });
+
+        async function toggleEasterEgg() {
+            const egg = document.getElementById('easterEgg');
+            if (eggOpen) {
+                egg.classList.remove('show');
+                eggOpen = false;
+                return;
+            }
+            eggOpen = true;
+            egg.classList.add('show');
+
+            const body = document.getElementById('eggBody');
+            body.innerHTML = '';
+
+            // Each entry: [text, color, delay_after_ms, charDelay_ms]
+            const script = [
+                // ==============================
+                // Birthday Module header comment
+                // ==============================
+                { t: '# ==========================================', c: '#6a9955', da: 60, cd: 12 },
+                { t: '# Birthday Module', c: '#6a9955', da: 60, cd: 12 },
+                { t: '# ==========================================', c: '#6a9955', da: 120, cd: 12 },
+                // Class definition
+                { t: 'class TamanaBhabhi:', c: '#c678dd', da: 80, cd: 22 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '    def __init__(self):', c: '#61afef', da: 60, cd: 18 },
+                { t: '        self.smile = "∞"', c: '#98c379', da: 40, cd: 16 },
+                { t: '        self.happiness = "Unlimited"', c: '#98c379', da: 40, cd: 16 },
+                { t: '        self.dreams = "Always True"', c: '#98c379', da: 80, cd: 16 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '    def celebrate(self):', c: '#61afef', da: 60, cd: 18 },
+                { t: '        print("🌸 थारी मुस्कान सदा यूँ ही खिलती रहै...")', c: '#98c379', da: 40, cd: 14 },
+                { t: '        print("🌼 थारा सपणा हर बार साचा पड़ै...")', c: '#98c379', da: 40, cd: 14 },
+                { t: '        print("💙 अर थारो जीवन खुशियां सूं भरपूर रहै...")', c: '#98c379', da: 80, cd: 14 },
+                { t: '        print("🎂 घणी-घणी जन्मदिन री हार्दिक बधाइयाँ")', c: '#98c379', da: 40, cd: 14 },
+                { t: '        print("✨ तमाना भाभीसा ✨")', c: '#98c379', da: 80, cd: 14 },
+                { t: '        print("❤️ With Love")', c: '#98c379', da: 40, cd: 14 },
+                { t: '        print("Hardik")', c: '#98c379', da: 120, cd: 14 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                // Boot sequence prints
+                { t: 'print(">>> Importing Birthday Module...")', c: '#abb2bf', da: 60, cd: 16 },
+                { t: 'print(">>> Loading Happiness... ██████████ 100%")', c: '#abb2bf', da: 60, cd: 16 },
+                { t: 'print(">>> Checking Smile... ✔")', c: '#abb2bf', da: 60, cd: 16 },
+                { t: 'print(">>> Launching Celebration...")', c: '#abb2bf', da: 120, cd: 16 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: 'tamana = TamanaBhabhi()', c: '#e06c75', da: 60, cd: 18 },
+                { t: 'tamana.celebrate()', c: '#61afef', da: 200, cd: 18 },
+                // ==============================
+                // Program Output
+                // ==============================
+                { t: '>>> Importing Birthday Module...', c: '#9cdcfe', da: 120, cd: 10 },
+                { t: '>>> Loading Happiness... ██████████ 100%', c: '#3fb950', da: 120, cd: 10 },
+                { t: '>>> Checking Smile... ✔', c: '#3fb950', da: 120, cd: 10 },
+                { t: '>>> Launching Celebration...', c: '#9cdcfe', da: 180, cd: 10 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '🌸 थारी मुस्कान सदा यूँ ही खिलती रहै...', c: '#f9c6db', da: 100, cd: 14 },
+                { t: '🌼 थारा सपणा हर बार साचा पड़ै...', c: '#f9c6db', da: 100, cd: 14 },
+                { t: '💙 अर थारो जीवन खुशियां सूं भरपूर रहै...', c: '#f9c6db', da: 180, cd: 14 },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '🎂 घणी-घणी जन्मदिन री हार्दिक बधाइयाँ', c: '#ffd27a', da: 100, cd: 14, bold: true },
+                { t: '✨ तमाना भाभीसा ✨', c: '#ffd27a', da: 180, cd: 14, bold: true },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '❤️ With Love', c: '#ff5da2', da: 80, cd: 16, bold: true },
+                { t: 'Hardik', c: '#ff5da2', da: 260, cd: 16, bold: true },
+                { t: '', c: '#fff', da: 20, cd: 0 },
+                { t: '>>> Program Finished Successfully ✅', c: '#3fb950', da: 80, cd: 12 },
+                { t: '', c: '#fff', da: 10, cd: 0 },
+                { t: 'Process finished with exit code 0', c: '#5c6370', da: 0, cd: 12 },
+            ];
+
+            for (const entry of script) {
+                if (!eggOpen) return;
+                const d = document.createElement('div');
+                d.style.color = entry.c;
+                if (entry.bold) d.style.fontWeight = 'bold';
+                d.style.marginBottom = '1px';
+                body.appendChild(d);
+                body.scrollTop = body.scrollHeight;
+
+                if (entry.t.length > 0) {
+                    for (const ch of entry.t) {
+                        if (!eggOpen) return;
+                        d.textContent += ch;
+                        if (entry.cd > 0) playClick(800);
+                        body.scrollTop = body.scrollHeight;
+                        if (entry.cd > 0) await sleep(entry.cd);
+                    }
+                }
+                if (entry.da > 0) await sleep(entry.da);
+            }
+
+            clearTimeout(eggTimeout);
+            eggTimeout = setTimeout(() => {
+                egg.classList.remove('show');
+                eggOpen = false;
+            }, 8000);
+        }
+    </script>
+</body>
+
+</html>
